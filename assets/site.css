@@ -87,7 +87,7 @@ a{color:inherit}
 .cell{background:var(--cell);box-shadow:0 5px 0 var(--drop),inset 0 2px 0 var(--hi);color:var(--ink)}
 .cell.gold{background:var(--gold)}
 .tile{position:relative;overflow:hidden;background:#202024;outline:2px solid var(--tile-edge);outline-offset:-2px;box-shadow:0 5px 0 var(--drop)}
-.tile img{width:100%;height:100%;object-fit:cover}
+.tile img{width:100%;height:100%;object-fit:cover;transform:scale(var(--fz,1));transform-origin:var(--fo,50% 50%)}
 .tile::after{content:"";position:absolute;inset:0;background:var(--gloss);pointer-events:none;box-shadow:inset 0 0 0 2px var(--tile-edge)}
 .tag{display:inline-block;font:700 12.5px/1 var(--display);text-transform:uppercase;letter-spacing:.07em;padding:6px 8px 5px;background:var(--gold);color:var(--on-gold);text-decoration:none;box-shadow:0 3px 0 var(--drop)}
 .tag.mauve{background:var(--strip);color:#fff}
@@ -106,7 +106,7 @@ a{color:inherit}
 .card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
 .card .tile{aspect-ratio:16/9}
 .card .tile img{transition:transform .35s}
-.card:hover .tile img{transform:scale(1.04)}
+.card:hover .tile img{transform:scale(calc(var(--fz,1) * 1.04))}
 .card .body{margin-top:9px;flex:1;padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px}
 .card h3{font:700 19px/1.2 var(--display);margin:0}
 .card p{font:500 14px/1.5 var(--body);margin:0;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -673,13 +673,13 @@ a{color:inherit}
 @media (prefers-reduced-motion:no-preference){
   .leads>.lead{transition:opacity .7s ease,visibility 0s linear .7s}
   .leads>.lead.on{transition:opacity .7s ease,visibility 0s}
-  .leads>.lead .tile img{transform-origin:62% 42%}
+  .leads>.lead .tile img{transform-origin:var(--fo,62% 42%)}
   .leads.play>.lead.on .tile img{animation:psKen 9s ease-out both}
   .leads.play>.lead.on .cap{animation:psWipe .6s cubic-bezier(.2,.7,.2,1) .15s both}
   .leads.play .hdots button.on i::after{animation:psFill var(--slide,7s) linear both}
   .hero.play .srow.on .prog{animation:psFill var(--slide,7s) linear both}
   .leads.hold .hdots button.on i::after,.hero.hold .srow.on .prog,.leads.hold>.lead.on .tile img{animation-play-state:paused}
-  @keyframes psKen{from{transform:scale(1)}to{transform:scale(1.075)}}
+  @keyframes psKen{from{transform:scale(var(--fz,1))}to{transform:scale(calc(var(--fz,1) * 1.075))}}
   @keyframes psWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
   @keyframes psFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
